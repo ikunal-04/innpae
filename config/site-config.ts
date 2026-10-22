@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 const DESCRIPTION = 'Generate complete backend APIs instantly with AI. Choose Express.js, PostgreSQL, MongoDB, Prisma, or Drizzle. Get production-ready code, database schemas, and setup scripts in minutes.';
 
-const BASE_URL = "https://innpae.com/";
+const BASE_URL = "https://innpae-ai.vercel.app/";
 
 
 export const siteConfig: Metadata = {
@@ -18,7 +18,7 @@ export const siteConfig: Metadata = {
     openGraph: {
         type: 'website',
         locale: 'en_US',
-        url: 'https://innpae.com',
+        url: 'https://innpae-ai.vercel.app',
         siteName: 'Innpae',
         title: 'Innpae - AI Backend Generator | From Idea to API in Minutes',
         description: 'Generate complete backend APIs instantly with AI. Choose Express.js, PostgreSQL, MongoDB, Prisma, or Drizzle. Get production-ready TypeScript code, database schemas, and setup scripts in minutes.',
@@ -88,10 +88,10 @@ export const siteConfig: Metadata = {
     },
 
     alternates: {
-        canonical: 'https://innpae.com',
+        canonical: 'https://innpae-ai.vercel.app',
         languages: {
-            'en-US': 'https://innpae.com',
-            'en': 'https://innpae.com/en',
+            'en-US': 'https://innpae-ai.vercel.app',
+            'en': 'https://innpae-ai.vercel.app/en',
         }
     },
 
