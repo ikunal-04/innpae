@@ -1,10 +1,9 @@
 import { GoogleGenAI } from '@google/genai';
 import { ProjectConfig, GeneratedResponse } from './gemini-prompts';
 
-const groundingTool = {
-    googleSearch: {},
-    codeExecution: {}
-};
+// gemini-2.5-pro was retired for this key (404). Flash is also fast enough to
+// finish a whole project inside the function timeout.
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
 export class GeminiCodeGenerator {
     private client;
 
@@ -19,10 +18,12 @@ export class GeminiCodeGenerator {
             const prompt = await this.getPromptForTechStack(config);
             
             const result = await this.client.models.generateContent({
-                model: 'gemini-2.5-pro',
+                model: GEMINI_MODEL,
                 contents: prompt,
+                // JSON mode: the prompt asks for a JSON object. The old Google Search /
+                // code-execution tools hit free-tier quota (429) and are not needed here.
                 config: {
-                    tools: [groundingTool]
+                    responseMimeType: 'application/json'
                 },
             });
             
